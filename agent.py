@@ -1,6 +1,15 @@
 import flappy_bird_gymnasium
-import gymnasium
-env = gymnasium.make("FlappyBird-v0", render_mode="human")
+import torch 
+import gymnasium as gym
+
+if torch.backends.mps.is_available():
+    device = "mps"
+elif torch.cuda.is_available():
+    device = "cuda"
+else :
+    device = "cpu"
+
+env = gym.make("FlappyBird-v0", render_mode="human")
 
 state, _ = env.reset()
 while True:
