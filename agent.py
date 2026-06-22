@@ -2,7 +2,7 @@ import flappy_bird_gymnasium
 import torch
 import gymnasium as gym
 from DQN import DQN
-
+from exprience_replay import ReplayMemory
 if torch.backends.mps.is_available():
     device = "mps"
 elif torch.cuda.is_available():
