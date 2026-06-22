@@ -11,8 +11,11 @@ else:
     device = "cpu"
 
 
-def run():
-    env = gym.make("FlappyBird-v0", render_mode="human")
+def run(self,is_training = True,render=False):
+    env = gym.make("FlappyBird-v0", render_mode="human" if render else None)
+    num_states = env.observation_space.shape[0] # input dimentions
+    num_actions = env.action_space.n # Output 
+    policy_dqn = DQN(num_states,num_actions)
     state, _ = env.reset()
 
     while True:
@@ -28,3 +31,4 @@ def run():
             break
 
     env.close()
+    
