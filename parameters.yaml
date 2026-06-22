@@ -1,0 +1,12 @@
+FlappyBird-v0:
+ env_id:FlappyBird-v0
+ epsilon_int:1
+ epsilon_mint:0.5 
+ epsilon_decay:.995
+ replayMemory_size:100000
+ mini_batch_size:32
+ network_sync_rate:10
+ alpha:0.001
+ gamma:0.99
+ reward_threhold:1000
+
