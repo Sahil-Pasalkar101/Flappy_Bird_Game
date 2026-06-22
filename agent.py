@@ -17,7 +17,8 @@ def run(self,is_training = True,render=False):
     num_actions = env.action_space.n # Output 
     policy_dqn = DQN(num_states,num_actions)
     state, _ = env.reset()
-
+    if is_training :
+        memory = ReplayMemory(10000)
     while True:
         # Next action:
         # (feed the observation to your agent here)
@@ -25,7 +26,8 @@ def run(self,is_training = True,render=False):
 
         # Processing:
         next_state, reward, terminated, _, _ = env.step(action)
-
+        if is_training:
+            memory.append(state,action,next_state,reward,terminated)
         # Checking if the player is still alive
         if terminated:
             break
